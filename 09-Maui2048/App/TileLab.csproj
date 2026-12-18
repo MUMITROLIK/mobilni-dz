@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-android</TargetFramework>
+    <TargetFramework Condition="'$(Desktop)' == 'true'">net9.0-windows10.0.19041.0</TargetFramework><WindowsPackageType>None</WindowsPackageType><OutputType>Exe</OutputType><UseMaui>true</UseMaui><SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RootNamespace>TileLab</RootNamespace>
+    <ApplicationTitle>2048 • Поле</ApplicationTitle><ApplicationId>school.study.tilelab.v2</ApplicationId>
+    <ApplicationDisplayVersion>2.0</ApplicationDisplayVersion><ApplicationVersion>2</ApplicationVersion><SupportedOSPlatformVersion Condition="'$(Desktop)' != 'true'">21</SupportedOSPlatformVersion><SupportedOSPlatformVersion Condition="'$(Desktop)' == 'true'">10.0.17763.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <MauiIcon Include="Resources/appicon.svg" Color="#163E50" />
+    <MauiSplashScreen Include="Resources/splash.svg" Color="#163E50" BaseSize="128,128" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.120" />
+    <ProjectReference Include="../Core/Core.csproj" />
+  </ItemGroup>
+</Project>
