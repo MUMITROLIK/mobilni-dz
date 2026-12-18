@@ -1,0 +1,7 @@
+Windows x64: real WinUI buttons and local SQLite / restore
+PASS app opens on Search with demo inventory
+PASS native quick search performs actual Ukrainian query and narrows results
+PASS fresh process restores the new path and search result
+PASS fresh process restores a single move event with both paths
+PASS isolated file is an actual SQLite database
+PASS Windows process exited 0.

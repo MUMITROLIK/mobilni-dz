@@ -1,0 +1,15 @@
+Windows x64: real WinUI buttons and local SQLite / play
+PASS app opens on Search with demo inventory
+PASS native quick search performs actual Ukrainian query and narrows results
+PASS initial search shows exact cabinet and box
+PASS native result opens item details
+PASS move requires an explicit destination
+PASS native destination enables confirmation, no write yet
+PASS selection alone never changes SQLite
+PASS native moving action displays new path
+PASS same transaction changed actual SQLite and added one event
+PASS native History shows both paths from SQLite
+PASS native Rooms opens the room list
+PASS native Room displays its boxes
+PASS destination box contains the moved item and its original contents
+PASS Windows process exited 0.

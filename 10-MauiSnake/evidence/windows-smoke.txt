@@ -1,0 +1,17 @@
+Windows x64: WinUI native actions + real dispatcher timer
+PASS ready screen not moving before Start
+PASS native Start enables a one-second timer but no immediate movement
+PASS real timer moves one cell after approximately one second
+PASS fruit increases length and score
+PASS native Left cannot reverse the previous Right step
+PASS direction persists without pressing the button again
+PASS quick second key cannot sneak in a reverse move
+PASS native Up changes the next timed move
+PASS Up remains selected on the following timed move
+PASS native Left makes a legal turn from Up
+PASS native Down makes a legal turn from Left
+PASS native Right makes a legal turn from Down
+PASS native Pause stops real timer
+PASS native Resume starts the timer again
+PASS native New Game resets board and score
+PASS Windows process exited 0.

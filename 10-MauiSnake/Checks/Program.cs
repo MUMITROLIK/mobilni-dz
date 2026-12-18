@@ -1,0 +1,35 @@
+using SnakeCourse.Logic;
+var tests=0;
+void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS "+name);tests++;}
+void Throws<T>(Action run,string name) where T:Exception{try{run();}catch(T){Check(true,name);return;}throw new Exception("Expected "+typeof(T).Name);}
+Snake New(Cell? f=null)=>new(14,12,[new(3,5),new(4,5),new(5,5)],Direction.Right,f??new(8,5),new Random(44));
+var g=new Snake(rng:new Random(1));
+Check(g.Width==14&&g.Height==12&&g.Body.Count==3,"14 x 12 board starts with length 3");
+Check(g.Fruit is Cell fruit&&!g.Body.Contains(fruit),"fruit starts on a free cell");
+var right=New(); right.Tick(); Check(right.Head==new Cell(6,5)&&right.Heading==Direction.Right,"keeps moving without a new input");
+var u=New();Check(u.Choose(Direction.Up)&&u.Head==new Cell(5,5)&&u.Chosen==Direction.Up,"input queues but does not move before timer");
+u.Tick();Check(u.Head==new Cell(5,4)&&u.Chosen==Direction.Up,"queued Up runs on next tick");
+u.Tick();Check(u.Head==new Cell(5,3),"same remembered direction runs next tick");
+u.Choose(Direction.Left);u.Tick();Check(u.Head==new Cell(4,3),"Left button turns");
+var d=New();d.Choose(Direction.Down);d.Tick();Check(d.Head==new Cell(5,6),"Down button turns");
+d.Choose(Direction.Right);d.Tick();Check(d.Head==new Cell(6,6),"Right button turns");
+var rev=New();Check(!rev.Choose(Direction.Left)&&rev.Chosen==Direction.Right,"direct 180 degree turn rejected");
+rev.Choose(Direction.Up);Check(!rev.Choose(Direction.Left)&&rev.Chosen==Direction.Up,"rapid double key cannot sneak in an about-face");
+rev.Tick();Check(!rev.Choose(Direction.Down)&&rev.Chosen==Direction.Up,"new reverse blocked after the turn");
+var latest=New(); latest.Choose(Direction.Up); latest.Choose(Direction.Down);latest.Tick();Check(latest.Heading==Direction.Down,"last legal direction before tick wins");
+var notFood=New();notFood.Tick();Check(notFood.Body.Count==3 && !notFood.Body.Contains(new(3,5))&&notFood.Score==0,"normal movement moves tail without points");
+var eat=New(new(6,5));eat.Tick();Check(eat.Score==10&&eat.Body.Count==4&&eat.Head==new Cell(6,5),"fruit adds a segment and 10 points");
+Check(eat.Fruit is Cell f&&!eat.Body.Contains(f),"replacement fruit never overlaps snake");
+var wall=new Snake(4,4,[new(1,1),new(2,1),new(3,1)],Direction.Right,new(0,0));Check(!wall.Tick()&&wall.State==EndState.Wall,"wall collision ends game");
+Check(!wall.Choose(Direction.Up)&&!wall.Tick()&&wall.Steps==0,"timer and input cannot move crashed game");
+var self=new Snake(5,5,[new(0,1),new(1,1),new(2,1),new(2,2),new(1,2)],Direction.Left,new(4,4));
+self.Choose(Direction.Up);Check(!self.Tick()&&self.State==EndState.Body,"body collision detected");
+var tail=new Snake(5,5,[new(1,1),new(2,1),new(2,2),new(1,2)],Direction.Left,new(4,4));
+tail.Choose(Direction.Up);Check(tail.Tick()&&tail.Head==new Cell(1,1)&&tail.State==EndState.InProgress,"can step into the cell the tail is leaving");
+Cell[] almost=[new(0,0),new(1,0),new(2,0),new(3,0),new(3,1),new(2,1),new(1,1),new(0,1),new(0,2),new(1,2),new(2,2),new(3,2),new(3,3),new(2,3),new(1,3)];
+var win=new Snake(4,4,almost,Direction.Left,new(0,3));
+Check(win.Tick()&&win.State==EndState.Full&&win.Body.Count==16&&win.Fruit is null,"last fruit fills board and wins");
+Check(!win.Tick()&&win.Score==10,"won game cannot advance");
+Throws<ArgumentException>(()=>new Snake(5,5,[new(2,1),new(2,1)],Direction.Right,null),"invalid overlapping body rejected");
+Throws<ArgumentException>(()=>new Snake(5,5,[new(1,1),new(2,1)],Direction.Right,new(1,1)),"invalid fruit location rejected");
+Console.WriteLine($"{tests} checks passed.");

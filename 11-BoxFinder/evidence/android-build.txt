@@ -1,0 +1,11 @@
+<build-root>\App\MainPage.cs(61,10): warning CS0108: 'MainPage.Frame(string, string, string)' hides inherited member 'VisualElement.Frame'. Use the new keyword if hiding was intended. [<build-root>\App\BoxFinder.csproj]
+
+Build succeeded.
+
+<build-root>\App\MainPage.cs(61,10): warning CS0108: 'MainPage.Frame(string, string, string)' hides inherited member 'VisualElement.Frame'. Use the new keyword if hiding was intended. [<build-root>\App\BoxFinder.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:02:35.43
+
+Workload updates are available. Run `dotnet workload list` for more information.

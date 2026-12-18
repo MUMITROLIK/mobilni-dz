@@ -1,0 +1,34 @@
+PASS real SQLite database header
+PASS first launch seeds three rooms, four boxes and five items
+PASS seed has no made-up history
+PASS second initialization does not duplicate demo data
+PASS quick search displays full path
+PASS Ukrainian uppercase and outer spaces normalize
+PASS multi-term search spans location and note
+PASS unmatched text has no results
+PASS SQL-like text and wildcards are literal parameters
+PASS box and item lists are scoped by their parent
+PASS duplicate room rejected by normalized unique key
+PASS same box name in one room is rejected
+PASS same named box in another room is valid
+PASS box cannot reference missing room
+PASS item cannot reference missing box
+PASS room with boxes cannot be removed
+PASS box with items cannot be removed
+PASS blank item name rejected
+PASS apostrophe and Ukrainian Ї normalize
+PASS editing refreshes search keys
+PASS updated room and box usable in searches
+PASS same-location transfer is a no-op
+PASS nonexistent destination rejected
+PASS move updates actual item location
+PASS journal captures exact before/after, item and UTC time
+PASS forced journal error aborts the transaction
+PASS failed journal insert rolled back the item update
+PASS new connection restores saved item and journal
+PASS deleting item preserves immutable journal entry
+PASS empty box can be removed
+PASS empty inventory does not acquire demo data on reopen
+PASS empty room can be removed
+PASS database has no foreign-key violations
+33 checks passed.

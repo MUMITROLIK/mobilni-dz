@@ -1,0 +1,27 @@
+Checking the state of installed workloads...
+----------------
+PASS 14 x 12 board starts with length 3
+PASS fruit starts on a free cell
+PASS keeps moving without a new input
+PASS input queues but does not move before timer
+PASS queued Up runs on next tick
+PASS same remembered direction runs next tick
+PASS Left button turns
+PASS Down button turns
+PASS Right button turns
+PASS direct 180 degree turn rejected
+PASS rapid double key cannot sneak in an about-face
+PASS new reverse blocked after the turn
+PASS last legal direction before tick wins
+PASS normal movement moves tail without points
+PASS fruit adds a segment and 10 points
+PASS replacement fruit never overlaps snake
+PASS wall collision ends game
+PASS timer and input cannot move crashed game
+PASS body collision detected
+PASS can step into the cell the tail is leaving
+PASS last fruit fills board and wins
+PASS won game cannot advance
+PASS invalid overlapping body rejected
+PASS invalid fruit location rejected
+24 checks passed.
